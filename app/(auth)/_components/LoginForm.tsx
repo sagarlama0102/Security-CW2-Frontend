@@ -11,9 +11,10 @@ import ReCAPTCHA from "react-google-recaptcha";
 interface LoginFormProps {
   onSwitch: () => void;
   onLoginSuccess: (role: string) => void;
+  onMFARequired: (tempToken: string) => void;   
 }
 
-export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps) {
+export default function LoginForm({ onSwitch, onLoginSuccess, onMFARequired }: LoginFormProps) {
   const router = useRouter();
   const {
     register,
@@ -46,6 +47,11 @@ export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps) 
         const response = await handleLogin({ ...values, captchaToken });
         if (!response.success) {
           throw new Error(response.message);
+        }
+        // ===== MFA REQUIRED - show the code prompt instead of logging in =====
+        if (response.mfaRequired) {
+          onMFARequired(response.tempToken);
+          return;
         }
         const userRole = response.data?.role;
         if (response.success) {
