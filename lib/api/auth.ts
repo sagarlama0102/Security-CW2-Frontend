@@ -2,7 +2,7 @@ import { LoginData, RegisterData } from "@/app/(auth)/schema";
 import { API } from "./endpoints"
 import axios from "./axios";
 
-export const register = async (registerData: RegisterData) => {
+export const register = async (registerData: RegisterData & { captchaToken?: string }) => {
     try{
         const response = await axios.post(API.AUTH.REGISTER, registerData)
         return response.data
