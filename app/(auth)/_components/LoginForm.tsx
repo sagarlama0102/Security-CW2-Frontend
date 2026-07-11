@@ -1,61 +1,65 @@
-
 "use client";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {useForm} from "react-hook-form";
-import z from "zod";
+import { useForm } from "react-hook-form";
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useState, useTransition, useRef } from "react";
 import { LoginData, loginSchema } from "../schema";
 import { handleLogin } from "@/lib/actions/auth-action";
 import { useRouter } from "next/navigation";
+import ReCAPTCHA from "react-google-recaptcha";
 
 interface LoginFormProps {
   onSwitch: () => void;
-  // onLoginSuccess: () => void;
   onLoginSuccess: (role: string) => void;
 }
 
-export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps){
+export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps) {
   const router = useRouter();
   const {
     register,
     handleSubmit,
-    formState: {errors, isSubmitting},
-  }= useForm<LoginData>({
+    formState: { errors, isSubmitting },
+  } = useForm<LoginData>({
     resolver: zodResolver(loginSchema),
     mode: "onSubmit",
   });
 
-  const [pending, setTransition] = useTransition()
-  const [error, setError] = useState<string | null> (null);
+  const [pending, setTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+
+  // ===== CAPTCHA STATE =====
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const submit = async (values: LoginData) => {
     setError(null);
 
-    //GOTO
-    setTransition(async()=> {
+    // require captcha before submitting
+    if (!captchaToken) {
+      setError("Please complete the CAPTCHA verification");
+      return;
+    }
+
+    setTransition(async () => {
       try {
-        const response = await handleLogin(values);
-        if(!response.success){
+        // pass the captcha token along with login values
+        const response = await handleLogin({ ...values, captchaToken });
+        if (!response.success) {
           throw new Error(response.message);
         }
         const userRole = response.data?.role;
-        // if(response.success){
-        //   onLoginSuccess();
-        //   router.push("/dashboard");
-        // }else {
-        //   setError('Login Failed');
-        // }
         if (response.success) {
-        // Trigger the success logic and pass the role
-        onLoginSuccess(userRole); 
-      }
-        
-      }catch (err: Error | any){
-          setError(err.message || 'Login Failed');
+          onLoginSuccess(userRole);
         }
-    })
+      } catch (err: Error | any) {
+        setError(err.message || "Login Failed");
+        // reset captcha on failure so user must re-verify
+        recaptchaRef.current?.reset();
+        setCaptchaToken(null);
+      }
+    });
   };
+
   return (
     <form onSubmit={handleSubmit(submit)} className="max-w-md mx-auto space-y-4 p-6 border rounded-lg bg-white shadow-sm">
 
@@ -85,7 +89,16 @@ export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps){
           {...register("password")}
         />
         {errors.password && <p className="text-xs text-red-600">{errors.password.message}</p>}
-        
+      </div>
+
+      {/* ===== reCAPTCHA ===== */}
+      <div className="flex justify-center">
+        <ReCAPTCHA
+          ref={recaptchaRef}
+          sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
+          onChange={(token) => setCaptchaToken(token)}
+          onExpired={() => setCaptchaToken(null)}
+        />
       </div>
 
       {/* Submit Button */}
@@ -94,7 +107,6 @@ export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps){
         disabled={isSubmitting || pending}
         className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
       >
-        
         {isSubmitting || pending ? "Logging in..." : "Log in"}
       </button>
 
@@ -123,7 +135,6 @@ export default function LoginForm({ onSwitch, onLoginSuccess }: LoginFormProps){
           {error}
         </p>
       )}
- 
     </form>
   );
 }
