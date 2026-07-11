@@ -6,7 +6,7 @@ import {redirect} from "next/navigation";
 import { revalidatePath } from "next/cache";
 
 
-export const handleRegister = async (data: RegisterData) =>{
+export const handleRegister = async (data: RegisterData & { captchaToken?: string }) =>{
     try {
         const response = await register(data)
         if(response.success){
