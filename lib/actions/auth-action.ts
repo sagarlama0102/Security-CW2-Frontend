@@ -25,7 +25,7 @@ export const handleRegister = async (data: RegisterData) =>{
         return {success: false, message: error.message|| 'Registration action failed'}
     }
 }
-export const handleLogin = async (data: LoginData) => {
+export const handleLogin = async (data: LoginData & { captchaToken?: string }) => {
     try{
         const response = await login(data)
         if(response.success){
@@ -40,7 +40,6 @@ export const handleLogin = async (data: LoginData) => {
         return{
             success: false,
             message: response.message || 'Login failed'
-
         }
     }catch (error: Error | any){
         return {success: false, message: error.message || 'Login action failed'}
