@@ -10,6 +10,7 @@ import { handleLogout } from "@/lib/actions/auth-action";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import LogoutModal from "./LogoutModel";
+import MFAVerifyForm from "@/app/(auth)/_components/MFAVerifyForm";
 
 interface HeaderProps {
   forceLoggedIn?: boolean;
@@ -24,7 +25,8 @@ export default function Header({ forceLoggedIn = false }: HeaderProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(forceLoggedIn);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
-  const [authView, setAuthView] = useState<"login" | "register">("login");
+  const [authView, setAuthView] = useState<"login" | "register" | "mfa">("login");
+  const [mfaTempToken, setMfaTempToken] = useState<string>("");
 
   useEffect(() => {
     const auth = searchParams.get("auth");
@@ -111,18 +113,42 @@ export default function Header({ forceLoggedIn = false }: HeaderProps) {
 
       {/* AUTH MODAL ENGINE */}
       <AuthModal isOpen={isModalOpen} onClose={handleClose}>
-        {authView === "login" ? (
-          <LoginForm 
+        {authView === "login" && (
+          <LoginForm
             onSwitch={() => setAuthView("register")}
+            onMFARequired={(tempToken: string) => {
+              setMfaTempToken(tempToken);
+              setAuthView("mfa");
+            }}
             onLoginSuccess={async (role: string) => {
               await checkAuth();
               setIsLoggedIn(true);
               setIsModalOpen(false);
               router.push(role === 'admin' ? "/admin" : "/dashboard");
-            }} 
+            }}
           />
-        ) : (
+        )}
+
+        {authView === "register" && (
           <RegisterForm onSwitch={() => setAuthView("login")} />
+        )}
+
+        {authView === "mfa" && (
+          <MFAVerifyForm
+            tempToken={mfaTempToken}
+            onCancel={() => {
+              setMfaTempToken("");
+              setAuthView("login");
+            }}
+            onSuccess={async (role: string) => {
+              await checkAuth();
+              setIsLoggedIn(true);
+              setIsModalOpen(false);
+              setMfaTempToken("");
+              setAuthView("login");
+              router.push(role === 'admin' ? "/admin" : "/dashboard");
+            }}
+          />
         )}
       </AuthModal>
 
