@@ -10,7 +10,7 @@ export const register = async (registerData: RegisterData) => {
         throw new Error(error.response?.data?.message ||error.message || 'Registration failed')
     }
 }
-export const login = async (loginData: LoginData) =>{
+export const login = async (loginData: LoginData & { captchaToken?: string }) =>{
     try{
         const response = await axios.post(API.AUTH.LOGIN, loginData)
         return response.data
