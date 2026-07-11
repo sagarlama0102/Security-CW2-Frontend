@@ -28,6 +28,15 @@ export const handleRegister = async (data: RegisterData & { captchaToken?: strin
 export const handleLogin = async (data: LoginData & { captchaToken?: string }) => {
     try{
         const response = await login(data)
+        // ===== MFA REQUIRED - do not set cookies yet =====
+        if (response.success && response.mfaRequired) {
+            return {
+                success: true,
+                mfaRequired: true,
+                tempToken: response.tempToken,
+                message: response.message
+            }
+        }
         if(response.success){
             await setAuthToken(response.token)
             await setUserData(response.data)
@@ -113,4 +122,13 @@ export const handleResetPassword = async (token: string, newPassword: string) =>
     } catch (error: Error | any) {
         return { success: false, message: error.message || 'Reset password action failed' }
     }
+    
+
+};
+
+// store tokens after MFA verification completes the login
+export const handleMFALoginSuccess = async (token: string, userData: any) => {
+    await setAuthToken(token);
+    await setUserData(userData);
+    return { success: true };
 };
