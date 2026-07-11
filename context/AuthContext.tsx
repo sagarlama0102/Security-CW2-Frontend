@@ -1,8 +1,8 @@
 "use client"
 import { createContext, useContext, useState, ReactNode, useEffect } from "react"
 import { clearAuthCookies, getAuthToken, getUserData } from "@/lib/cookie"
+import { handleWhoAmI } from "@/lib/actions/auth-action"
 import { useRouter } from "next/navigation";
-
 
 interface AuthContextProps {
     isAuthenticated: boolean;
@@ -14,27 +14,45 @@ interface AuthContextProps {
     checkAuth: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextProps | undefined> (undefined);
+const AuthContext = createContext<AuthContextProps | undefined>(undefined);
 
-export const AuthProvider = ({children}: {children: ReactNode}) => {
-    const [isAuthenticated, setIsAuthenticated]= useState(false);
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [user, setUser] = useState<any>(null);
     const [loading, setLoading] = useState(true);
     const router = useRouter();
+
     const checkAuth = async () => {
-        try{
+        try {
             const token = await getAuthToken();
-            const user = await getUserData();
-            setUser(user);
-            setIsAuthenticated(!!token);
-        }catch(err){
+
+            if (!token) {
+                setIsAuthenticated(false);
+                setUser(null);
+                return;
+            }
+
+            // fetch FRESH user data from the server (not the stale cookie)
+            // this ensures fields like mfaEnabled are always current
+            const result = await handleWhoAmI();
+
+            if (result.success && result.data) {
+                setUser(result.data);
+                setIsAuthenticated(true);
+            } else {
+                // token invalid or expired
+                setIsAuthenticated(false);
+                setUser(null);
+            }
+        } catch (err) {
             setIsAuthenticated(false);
             setUser(null);
-        }finally {
+        } finally {
             setLoading(false);
         }
     };
-    useEffect(()=> {
+
+    useEffect(() => {
         checkAuth();
     }, []);
 
@@ -55,6 +73,7 @@ export const AuthProvider = ({children}: {children: ReactNode}) => {
         </AuthContext.Provider>
     );
 }
+
 export const useAuth = () => {
     const context = useContext(AuthContext);
     if (context === undefined) {
