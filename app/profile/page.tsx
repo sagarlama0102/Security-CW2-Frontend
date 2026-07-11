@@ -6,6 +6,7 @@ import { getAuthToken } from "@/lib/cookie";
 import { User, Mail, Camera, ShieldCheck, Settings, Loader2, Pencil, X } from "lucide-react";
 import Loading from "./loading";
 import Link from "next/link";
+import MFASettings from "./_components/MFASettings";
 
 export default function ProfilePage() {
     const { user, setUser, loading } = useAuth();
@@ -194,22 +195,30 @@ export default function ProfilePage() {
                         </form>
 
                         {!isEditing && (
-                            <div className="mt-12 p-6 rounded-2xl bg-gray-50 border border-gray-100">
-                                <div className="flex items-start gap-4">
-                                    <div className="p-3 bg-white rounded-xl shadow-sm">
-                                        <ShieldCheck className="text-[#142725]" size={24} />
-                                    </div>
-                                    <div>
-                                        <h4 className="font-bold text-gray-900">Privacy & Security</h4>
-                                        <p className="text-sm text-gray-500 mt-1">Your account information is protected with end-to-end encryption. Need to update your password?</p>
-                                        <Link 
-                                           href="/forget-password" 
-                                            className="mt-3 inline-block text-sm font-bold text-[#142725] hover:underline">
-                                            Request password reset
-                                        </Link>
+                            <>
+                                <div className="mt-12 p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                                    <div className="flex items-start gap-4">
+                                        <div className="p-3 bg-white rounded-xl shadow-sm">
+                                            <ShieldCheck className="text-[#142725]" size={24} />
+                                        </div>
+                                        <div>
+                                            <h4 className="font-bold text-gray-900">Privacy & Security</h4>
+                                            <p className="text-sm text-gray-500 mt-1">Your account information is protected with end-to-end encryption. Need to update your password?</p>
+                                            <Link 
+                                               href="/forget-password" 
+                                                className="mt-3 inline-block text-sm font-bold text-[#142725] hover:underline">
+                                                Request password reset
+                                            </Link>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
+
+                                {/* ===== MFA SETTINGS ===== */}
+                                <MFASettings
+                                    mfaEnabled={user?.mfaEnabled ?? false}
+                                    onStatusChange={() => window.location.reload()}
+                                />
+                            </>
                         )}
                     </div>
                 </div>
