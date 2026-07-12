@@ -80,7 +80,7 @@ export default function ProfilePage() {
         <div className="max-w-5xl mx-auto py-12 px-6">
             <div className="mb-8">
                 <h1 className="text-3xl font-bold text-gray-900">Account Settings</h1>
-                <p className="text-gray-500 mt-1">Manage your personal information and account preferences.</p>
+                <p className="text-gray-600 mt-1">Manage your personal information and account preferences.</p>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -159,7 +159,7 @@ export default function ProfilePage() {
                                         disabled={!isEditing}
                                         value={formData.username}
                                         onChange={(e) => setFormData({...formData, username: e.target.value})}
-                                        className="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50/50 text-gray-900 disabled:bg-gray-100/50 disabled:text-gray-500 focus:border-[#99DAB3] focus:ring-2 focus:ring-[#99DAB3]/20 transition-all outline-none"
+                                        className="w-full px-5 py-4 rounded-2xl border border-gray-100 bg-gray-50/50 text-gray-900 disabled:bg-gray-100/50 disabled:text-gray-700 focus:border-[#99DAB3] focus:ring-2 focus:ring-[#99DAB3]/20 transition-all outline-none"
                                         placeholder="Your username"
                                     />
                                 </div>
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                                         </div>
                                         <div>
                                             <h4 className="font-bold text-gray-900">Privacy & Security</h4>
-                                            <p className="text-sm text-gray-500 mt-1">Your account information is protected with end-to-end encryption. Need to update your password?</p>
+                                            <p className="text-sm text-gray-600 mt-1">Your account information is protected with end-to-end encryption. Need to update your password?</p>
                                             <Link 
                                                href="/forget-password" 
                                                 className="mt-3 inline-block text-sm font-bold text-[#142725] hover:underline">
