@@ -131,7 +131,7 @@ export default function DataPortability({ onImportComplete }: DataPortabilityPro
             />
           </div>
 
-          <p className="text-xs text-gray-400 mt-3">
+          <p className="text-xs text-gray-600 mt-3">
             Import only accepts profile fields. Your role, password and security settings cannot be changed by import.
           </p>
         </div>
