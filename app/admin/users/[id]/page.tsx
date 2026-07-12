@@ -1,5 +1,6 @@
 import { handleGetOneUser } from "@/lib/actions/admin/user-action";
 import Link from "next/link";
+export const dynamic = 'force-dynamic';
 export default async function Page({
     params
 }: {

@@ -1,6 +1,7 @@
 import { handleAdminGetAllBookings } from "@/lib/actions/admin/booking-action";
 import BookingActionButtons from "./components/BookingActionButton";
 import Image from "next/image";
+export const dynamic = 'force-dynamic';
 
 export default async function AdminBookingsPage({
   searchParams,

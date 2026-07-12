@@ -1,5 +1,6 @@
 import { handleGetOneUser } from "@/lib/actions/admin/user-action";
 import UpdateUserForm from "../../_components/UpdateUserForm";
+export const dynamic = 'force-dynamic';
 export default async function Page({
     params
 }: {

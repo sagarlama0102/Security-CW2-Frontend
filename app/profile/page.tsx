@@ -9,6 +9,7 @@ import Link from "next/link";
 import MFASettings from "./_components/MFASettings";
 import DataPortability from "./_components/DataPortability";
 
+
 export default function ProfilePage() {
     const { user, setUser, loading } = useAuth();
     const [isEditing, setIsEditing] = useState(false);

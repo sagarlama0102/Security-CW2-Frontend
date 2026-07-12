@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { handleGetAllProperty } from "@/lib/actions/property-action";
 import PropertyTable from "./_components/PropertyTable";
+export const dynamic = 'force-dynamic';
 export default async function Page({
     searchParams
 }: {

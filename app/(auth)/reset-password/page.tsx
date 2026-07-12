@@ -1,5 +1,5 @@
 import ResetPasswordForm from "../_components/ResetPasswordForm";
-
+export const dynamic = 'force-dynamic';
 export default async function Page({
     searchParams
 }: {
