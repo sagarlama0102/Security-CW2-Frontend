@@ -7,12 +7,14 @@ import { toast } from "react-toastify";
 
 interface FavoriteButtonProps {
   propertyId: string;
+  propertyTitle?: string;
   initialIsFavorited?: boolean;
   className?: string;
 }
 
 export default function FavoriteButton({
   propertyId,
+  propertyTitle = "this property",
   initialIsFavorited = false,
   className = "",
 }: FavoriteButtonProps) {
@@ -56,13 +58,14 @@ export default function FavoriteButton({
     <button
       onClick={onToggle}
       disabled={isPending}
-      className={`group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/80 backdrop-blur-sm transition-all hover:scale-110 active:scale-90 disabled:opacity-70 shadow-sm ${className}`}
-      aria-label="Toggle Favorite"
+      className={`group relative flex h-10 w-10 items-center justify-center rounded-full bg-white/80 backdrop-blur-sm transition-all hover:scale-110 active:scale-90 disabled:opacity-70 shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 ${className}`}
+      aria-label={isFavorited ? `Remove ${propertyTitle} from favourites` : `Add ${propertyTitle} to favourites`}
+      aria-pressed={isFavorited}
     >
-      <Heart className={`h-6 w-6 transition-colors duration-300 ${heartClasses}`} />
-      
+      <Heart className={`h-6 w-6 transition-colors duration-300 ${heartClasses}`} aria-hidden="true" />
+
       {isPending && (
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center" role="status" aria-label="Updating favourite">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-red-500 border-t-transparent" />
         </div>
       )}
