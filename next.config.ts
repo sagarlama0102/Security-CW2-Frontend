@@ -5,6 +5,7 @@ const backendURL =
 const IsDEV = backendURL.startsWith("http://localhost");
 
 const config: NextConfig = {
+  output: 'standalone',
   images: {
     dangerouslyAllowLocalIP: IsDEV,
     remotePatterns: [
