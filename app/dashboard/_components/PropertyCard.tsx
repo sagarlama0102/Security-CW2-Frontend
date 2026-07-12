@@ -37,6 +37,7 @@ export default function PropertyCard({
         <div className="absolute top-3 right-3 z-20">
           <FavoriteButton 
             propertyId={property._id} 
+            propertyTitle={property.title}
             initialIsFavorited={initialIsFavorited} 
           />
         </div>
@@ -57,19 +58,20 @@ export default function PropertyCard({
             </span>
           </div>
 
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-gray-600 mt-1">
             {property.city} • {property.bhk}
           </p>
         </div>
 
         <div className="pt-2">
           {property.isRented ? (
-            <div className="block text-center h-10 leading-10 rounded-lg bg-gray-50 border border-gray-200 text-gray-400 text-sm font-medium cursor-not-allowed w-full">
+            <div className="block text-center h-10 leading-10 rounded-lg bg-gray-50 border border-gray-200 text-gray-600 text-sm font-medium cursor-not-allowed w-full">
               Not Available
             </div>
           ) : (
             <Link
               href={`/dashboard/${property._id}`}
+              aria-label={`View details for ${property.title}`}
               className="block text-center h-10 leading-10 rounded-lg border border-[#142725] text-[#142725] text-sm font-medium hover:bg-[#142725] hover:text-white transition w-full"
             >
               View Details
