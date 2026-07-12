@@ -7,6 +7,7 @@ import { User, Mail, Camera, ShieldCheck, Settings, Loader2, Pencil, X } from "l
 import Loading from "./loading";
 import Link from "next/link";
 import MFASettings from "./_components/MFASettings";
+import DataPortability from "./_components/DataPortability";
 
 export default function ProfilePage() {
     const { user, setUser, loading } = useAuth();
@@ -217,6 +218,10 @@ export default function ProfilePage() {
                                 <MFASettings
                                     mfaEnabled={user?.mfaEnabled ?? false}
                                     onStatusChange={() => window.location.reload()}
+                                />
+                                {/* ===== DATA EXPORT / IMPORT (GDPR) ===== */}
+                                <DataPortability
+                                    onImportComplete={() => window.location.reload()}
                                 />
                             </>
                         )}
