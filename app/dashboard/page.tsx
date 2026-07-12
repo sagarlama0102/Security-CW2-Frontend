@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { handleGetAllProperty } from "@/lib/actions/property-action";
 import PropertyGrid from "./_components/PropertyGrid";
 import PropertyFilters from "./_components/PropertyFilters";
-
+export const dynamic = 'force-dynamic';
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }

@@ -2,6 +2,7 @@ import { handleGetMyBookings } from "@/lib/actions/booking-action";
 import CancelBookingButton from "./_components/CancelBookingButton";
 import Link from "next/link";
 
+export const dynamic = 'force-dynamic';
 export default async function UserBookingsPage({
   searchParams,
 }: {

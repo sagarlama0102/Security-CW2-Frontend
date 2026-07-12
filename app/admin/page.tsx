@@ -11,6 +11,8 @@ import { handleGetAllUsers } from "@/lib/actions/admin/user-action";
 import { handleGetAllProperty } from "@/lib/actions/admin/property-action";
 import { handleAdminGetAllBookings } from "@/lib/actions/admin/booking-action";
 
+export const dynamic = 'force-dynamic';
+
 export default async function Page() {
     const [usersRes, propertiesRes, bookingsRes] = await Promise.all([
         handleGetAllUsers("1", "10000"),

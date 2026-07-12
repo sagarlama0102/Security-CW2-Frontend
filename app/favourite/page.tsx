@@ -3,6 +3,7 @@ import { handleGetMyWishlist } from "@/lib/actions/favourite-action";
 import PropertyCard from "../dashboard/_components/PropertyCard";
 import { HeartOff } from "lucide-react";
 import Link from "next/link";
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   // In Next.js 15, searchParams is a Promise
