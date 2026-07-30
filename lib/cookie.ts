@@ -12,7 +12,7 @@ interface UserData {
     [key: string]: any;
 }
 
-// ===== SECURE COOKIE OPTIONS =====
+//  SECURE COOKIE OPTIONS 
 const secureOptions = {
     httpOnly: true,   // not readable by client-side JavaScript (mitigates XSS token theft)
     secure: process.env.NODE_ENV === 'production', // HTTPS only in production
